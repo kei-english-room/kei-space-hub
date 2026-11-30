@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>KEI SPACE 入口</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        color-scheme: dark;
+        --navy-950:#060d24;
+        --navy-900:#0a1638;
+        --navy-800:#10215a;
+        --navy-700:#162d73;
+        --text:#ffffff;
+        --text-sub:#dbe6ff;
+        --toeic-1:#2f7bff;
+        --toeic-2:#1748c8;
+        --kaiwa-1:#ff5a3c;
+        --kaiwa-2:#e83e8c;
+        --nikki-1:#2b8a7f;
+        --nikki-2:#1f4f4a;
+      }
+      *{ box-sizing:border-box; }
+      html,body{ height:100%; }
+      body{
+        margin:0;
+        font-family:"Noto Sans JP", system-ui, -apple-system, "Hiragino Kaku Gothic ProN", sans-serif;
+        font-weight:800;
+        color:var(--text);
+        background:
+          radial-gradient(120% 70% at 50% -10%, rgba(64,110,255,.55) 0%, rgba(64,110,255,0) 55%),
+          radial-gradient(90% 50% at 100% 100%, rgba(232,62,140,.18) 0%, rgba(232,62,140,0) 55%),
+          linear-gradient(165deg, var(--navy-700) 0%, var(--navy-900) 42%, var(--navy-950) 100%);
+        background-color:var(--navy-950);
+        -webkit-font-smoothing:antialiased;
+        text-rendering:optimizeLegibility;
+        overflow-x:hidden;
+      }
+      .page{
+        min-height:100dvh;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        width:100%;
+        max-width:720px;
+        margin:0 auto;
+        padding:
+          max(28px, env(safe-area-inset-top))
+          20px
+          max(24px, env(safe-area-inset-bottom))
+          20px;
+      }
+
+      /* ---------- Header ---------- */
+      .brand{
+        margin-top:10px;
+        font-size:15px;
+        font-weight:900;
+        letter-spacing:.22em;
+        color:#fff;
+        text-align:center;
+      }
+      .brand span{
+        color:#8ec5ff;
+      }
+      .brand-sub{
+        margin-top:6px;
+        font-size:13px;
+        font-weight:800;
+        letter-spacing:.14em;
+        color:var(--text-sub);
+        text-align:center;
+      }
+      h1{
+        margin:18px 0 0;
+        font-size:clamp(64px, 17.5vw, 118px);
+        line-height:.92;
+        font-weight:900;
+        letter-spacing:-.015em;
+        text-align:center;
+        word-break:keep-all;
+      }
+      h1 .space{ display:block; }
+      .subtitle{
+        margin:16px 0 0;
+        font-size:clamp(20px, 5.4vw, 26px);
+        font-weight:900;
+        letter-spacing:.08em;
+        text-align:center;
+        color:#fff;
+      }
+      .subtitle::after{
+        content:"";
+        display:block;
+        width:56px;
+        height:6px;
+        border-radius:999px;
+        background:#fff;
+        margin:14px auto 0;
+        opacity:.95;
+      }
+      .lead{
+        margin:18px 0 0;
+        font-size:16px;
+        line-height:1.65;
+        font-weight:800;
+        color:var(--text-sub);
+        text-align:center;
+      }
+
+      /* ---------- Cards ---------- */
+      .cards{
+        width:100%;
+        display:flex;
+        flex-direction:column;
+        gap:16px;
+        margin-top:28px;
+      }
+      .choose{
+        font-size:14px;
+        font-weight:900;
+        letter-spacing:.12em;
+        color:#fff;
+        text-align:center;
+        margin:2px 0 2px;
+      }
+      .card{
+        display:flex;
+        flex-direction:column;
+        align-items:stretch;
+        width:100%;
+        min-height:132px;
+        padding:22px 20px 20px 22px;
+        border-radius:22px;
+        text-decoration:none;
+        color:#fff;
+        position:relative;
+        overflow:hidden;
+        border:2px solid rgba(255,255,255,.28);
+        box-shadow:0 14px 30px rgba(0,0,0,.32);
+        -webkit-tap-highlight-color:transparent;
+      }
+      .card__bottom{
+        display:flex;
+        align-items:flex-end;
+        justify-content:space-between;
+        gap:14px;
+        margin-top:10px;
+      }
+      .card:active{ transform:scale(.985); }
+      .card:focus-visible{
+        outline:4px solid #fff;
+        outline-offset:3px;
+      }
+      .card--toeic{
+        background:linear-gradient(135deg, var(--toeic-1) 0%, var(--toeic-2) 68%, #12308f 100%);
+      }
+      .card--kaiwa{
+        background:linear-gradient(135deg, var(--kaiwa-2) 0%, #f04a4a 52%, var(--kaiwa-1) 100%);
+      }
+      .card--nikki{
+        background:linear-gradient(135deg, var(--nikki-1) 0%, var(--nikki-2) 100%);
+      }
+      .card__body{ width:100%; min-width:0; }
+      .card__kicker{
+        display:inline-block;
+        font-size:12px;
+        font-weight:900;
+        letter-spacing:.16em;
+        line-height:1;
+        padding:7px 10px;
+        border-radius:999px;
+        background:rgba(255,255,255,.22);
+        border:1.5px solid rgba(255,255,255,.45);
+        margin-bottom:10px;
+      }
+      .card__title{
+        display:block;
+        font-size:clamp(32px, 8.6vw, 46px);
+        line-height:1.05;
+        font-weight:900;
+        letter-spacing:0;
+        white-space:nowrap;
+      }
+      .card__desc{
+        display:block;
+        flex:1 1 auto;
+        min-width:0;
+        font-size:16px;
+        line-height:1.5;
+        font-weight:800;
+        color:rgba(255,255,255,.96);
+      }
+      .card__arrow{
+        flex:0 0 auto;
+        width:52px;
+        height:52px;
+        border-radius:50%;
+        display:grid;
+        place-items:center;
+        background:#fff;
+        color:#0a1638;
+        font-size:30px;
+        font-weight:900;
+        line-height:1;
+        box-shadow:0 6px 16px rgba(0,0,0,.22);
+      }
+      .card--toeic .card__arrow{ color:#1748c8; }
+      .card--kaiwa .card__arrow{ color:#d6336c; }
+      .card--nikki .card__arrow{ color:#1f4f4a; }
+
+      /* ---------- Footer ---------- */
+      .note{
+        margin-top:auto;
+        padding-top:28px;
+        width:100%;
+        text-align:center;
+      }
+      .note-box{
+        display:block;
+        border:2px solid rgba(255,255,255,.28);
+        background:rgba(255,255,255,.10);
+        border-radius:16px;
+        padding:14px 16px;
+        font-size:14.5px;
+        line-height:1.7;
+        font-weight:800;
+        color:#fff;
+      }
+      .note-box strong{ font-weight:900; }
+      .foot{
+        margin-top:14px;
+        font-size:12px;
+        font-weight:800;
+        letter-spacing:.14em;
+        color:rgba(219,230,255,.85);
+      }
+
+      @media (min-width:640px){
+        .page{ padding-left:28px; padding-right:28px; }
+        .card{ min-height:142px; padding:28px 26px; }
+        .card__arrow{ width:64px; height:64px; font-size:34px; }
+      }
+      @media (prefers-reduced-motion: no-preference){
+        .card{ transition:transform .15s ease, box-shadow .15s ease; }
+        .card:hover{ transform:translateY(-2px); box-shadow:0 18px 36px rgba(0,0,0,.38); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <p class="brand">Kei<span>英語</span>Room</p>
+        <p class="brand-sub">KEI ENGLISH ROOM</p>
+        <h1>KEI<span class="space">SPACE</span></h1>
+        <p class="subtitle">学習アプリの入口</p>
+        <p class="lead">使いたいアプリを選んでください。<br />タップするとログイン画面が開きます。</p>
+      </header>
+
+      <main class="cards" aria-label="学習アプリ一覧">
+        <p class="choose">▼ アプリを選ぶ ▼</p>
+
+        <a class="card card--toeic" href="https://script.google.com/macros/s/AKfycbzSSata4Ut2jAKZAg01zNxD6k0soZKCPAEfKGtZBusHcD5rGNmcs53nebQjGfe9A0A_jw/exec">
+          <span class="card__body">
+            <span class="card__kicker">TOEIC対策</span>
+            <span class="card__title">TOEIC SPACE</span>
+          </span>
+          <span class="card__bottom">
+            <span class="card__desc">TOEICの学習アプリ<br />問題演習と構文解析はこちら</span>
+            <span class="card__arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
+
+        <a class="card card--kaiwa" href="https://script.google.com/macros/s/AKfycbwQvMoBWSoUUuowK99XOJ0kXsz6URflU54RJC5kOS1Rn5s7nZjbrxd9hBBeLMK0PDgO/exec">
+          <span class="card__body">
+            <span class="card__kicker">英会話</span>
+            <span class="card__title">KAIWA SPACE</span>
+          </span>
+          <span class="card__bottom">
+            <span class="card__desc">英会話の学習アプリ<br />AIと話す練習はこちら</span>
+            <span class="card__arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
+
+        <a class="card card--nikki" href="https://kei-english-room.github.io/nikki-app/">
+          <span class="card__body">
+            <span class="card__kicker">英語日記</span>
+            <span class="card__title">NIKKI SPACE</span>
+          </span>
+          <span class="card__bottom">
+            <span class="card__desc">英語日記の添削アプリ<br />書く・聞く・話す練習はこちら</span>
+            <span class="card__arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
+      </main>
+
+      <footer class="note">
+        <span class="note-box">ログインには <strong>生徒IDとパスコード</strong> が必要です。<br />ID・パスコードは先生から受け取ってください。</span>
+        <p class="foot">KEI SPACE — Kei英語Room</p>
+      </footer>
+    </div>
+  </body>
+</html>
